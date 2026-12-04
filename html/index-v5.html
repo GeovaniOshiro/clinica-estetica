@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica de Estética</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style-v4.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="#inicio" class="logo">G&amp;G Clínica de Estética</a>
+      <nav class="menu">
+        <a href="#procedimentos">Procedimentos</a>
+        <a href="#profissionais">Profissionais</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+        <button class="perfil-botao" id="abrir-perfil" type="button" aria-label="Entrar ou criar conta">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="usuario-logado" id="usuario-logado" hidden>
+          <span class="usuario-logado__nome">Olá, <strong id="nome-usuario"></strong></span>
+          <button class="usuario-logado__sair" id="sair" type="button">Sair</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Entrada -->
+    <section id="inicio" class="entrada">
+      <div class="container entrada__conteudo">
+        <div class="entrada__texto">
+          <h1>Cuidado, beleza e bem-estar</h1>
+          <p>Uma clínica pensada para você se sentir bem, com atendimento acolhedor e procedimentos feitos com cuidado.</p>
+          <a href="#contato" class="botao">Agende sua avaliação</a>
+        </div>
+        <div class="entrada__imagem">
+          <img src="../img/clinica-entrada.jpg" alt="Foto da recepção da clínica">
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="sobre">
+      <div class="container">
+        <h2>Sobre a clínica</h2>
+
+        <div class="sobre__blocos">
+          <div class="bloco">
+            <h3>Nossa história</h3>
+            <p>A G&amp;G Clínica de Estética nasceu de um sonho de transformar o cuidado com a beleza em uma experiência única, acolhedora e especial. Criamos um espaço onde autoestima, bem-estar e cuidado caminham juntos, valorizando a beleza natural e a individualidade de cada cliente.</p>
+          </div>
+          <div class="bloco">
+            <h3>Nossa missão</h3>
+            <p>Nossa missão é promover autoestima, confiança e bem-estar por meio de tratamentos estéticos personalizados, atendimento humanizado e compromisso com a excelência. Buscamos proporcionar momentos de cuidado, valorizando cada cliente e tornando sua experiência única, segura e satisfatória.</p>
+          </div>
+          <div class="bloco">
+            <h3>Nosso diferencial</h3>
+            <p>Nosso diferencial está na união entre atendimento personalizado, ambiente sofisticado, dedicação e cuidado em cada detalhe. Trabalhamos para que cada cliente se sinta acolhido, valorizado e confiante, oferecendo uma experiência que vai além da estética, priorizando o bem-estar.</p>
+          </div>
+        </div>
+
+        <!-- Carrossel centralizado: cada foto aparece por 2 segundos -->
+        <div class="carrossel">
+          <img src="../img/clinica-entrada.jpg" alt="Foto da recepção da clínica">
+          <img src="../img/clinica-1.jpg" alt="Foto da clínica 1">
+          <img src="../img/clinica-2.jpg" alt="Foto da clínica 2">
+          <img src="../img/clinica-3.jpg" alt="Foto da clínica 3">
+        </div>
+      </div>
+    </section>
+
+    <!-- Procedimentos -->
+    <section id="procedimentos" class="procedimentos">
+      <div class="container">
+        <h2>Procedimentos</h2>
+        <div class="cartoes">
+          <article class="cartao">
+            <h3>Tratamentos Faciais</h3>
+            <p>Os tratamentos faciais são procedimentos voltados aos cuidados com a pele, promovendo limpeza, hidratação e renovação. Por meio de técnicas e produtos específicos, auxiliam na melhora da textura, na uniformização e na saúde da pele.</p>
+          </article>
+          <article class="cartao">
+            <h3>Tratamentos Corporais</h3>
+            <p>Os tratamentos corporais são procedimentos voltados ao cuidado do corpo, promovendo bem-estar, melhora da circulação e da aparência da pele. Por meio de técnicas específicas, auxiliam na redução do inchaço, no cuidado com a celulite e na melhora da firmeza corporal.</p>
+          </article>
+          <article class="cartao">
+            <h3>Procedimentos de beleza</h3>
+            <p>Os procedimentos da área da beleza são cuidados voltados à valorização da aparência e da autoestima, como sobrancelhas, cílios e depilação. Utilizam técnicas específicas para realçar a beleza natural, proporcionando praticidade e cuidado pessoal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profissionais -->
+    <section id="profissionais" class="profissionais">
+      <div class="container">
+        <h2>Nossa equipe</h2>
+        <div class="cartoes">
+          <article class="profissional">
+            <img src="../img/profissional-1.jpg" alt="Foto do profissional 1">
+            <h3>Nome do profissional</h3>
+            <p>Responsável por: Procedimento Corporal</p>
+          </article>
+          <article class="profissional">
+            <img src="../img/profissional-2.jpg" alt="Foto da profissional Maria Vitória">
+            <h3>Maria Vitória</h3>
+            <p>Responsável por: Área da beleza</p>
+          </article>
+          <article class="profissional">
+            <img src="../img/profissional-3.jpg" alt="Foto da profissional Giovanna">
+            <h3>Giovanna</h3>
+            <p>Responsável por: Procedimentos faciais</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliações do Google -->
+    <section id="avaliacoes" class="avaliacoes">
+      <div class="container">
+        <h2>Avaliações do Google</h2>
+        <p class="google-nota"><span class="estrelas">★★★★★</span> 4,9 de 5 · baseado em avaliações de clientes</p>
+      </div>
+
+      <div class="avaliacoes__faixa">
+        <div class="avaliacoes__trilho">
+          <article class="avaliacao-google">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">N</span>
+              <div>
+                <strong>Nome da cliente</strong>
+                <small>há 2 meses</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Um espaço acolhedor e um atendimento muito atencioso. Me senti segura do começo ao fim."</p>
+          </article>
+          <article class="avaliacao-google">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">C</span>
+              <div>
+                <strong>Nome do cliente</strong>
+                <small>há 1 mês</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Profissionais muito competentes e explicações claras sobre cada procedimento."</p>
+          </article>
+          <article class="avaliacao-google">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">A</span>
+              <div>
+                <strong>Nome da cliente</strong>
+                <small>há 3 semanas</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Resultado acima do esperado e um ambiente muito agradável. Recomendo!"</p>
+          </article>
+
+          <!-- Cópias para o carrossel rodar sem emendas -->
+          <article class="avaliacao-google" aria-hidden="true">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">N</span>
+              <div>
+                <strong>Nome da cliente</strong>
+                <small>há 2 meses</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Um espaço acolhedor e um atendimento muito atencioso. Me senti segura do começo ao fim."</p>
+          </article>
+          <article class="avaliacao-google" aria-hidden="true">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">C</span>
+              <div>
+                <strong>Nome do cliente</strong>
+                <small>há 1 mês</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Profissionais muito competentes e explicações claras sobre cada procedimento."</p>
+          </article>
+          <article class="avaliacao-google" aria-hidden="true">
+            <header class="avaliacao-google__topo">
+              <span class="avatar">A</span>
+              <div>
+                <strong>Nome da cliente</strong>
+                <small>há 3 semanas</small>
+              </div>
+            </header>
+            <div class="estrelas">★★★★★</div>
+            <p>"Resultado acima do esperado e um ambiente muito agradável. Recomendo!"</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <h3>Contato</h3>
+        <p>Telefone: (11) 98949-7115</p>
+        <p>E-mail: contato@clinicaggestetica.com</p>
+      </div>
+      <div>
+        <h3>Endereço</h3>
+        <p>Av. Doutor Renato de Andrade Maia, 149 -<br>Guarulhos - SP, 07130-000</p>
+      </div>
+    </div>
+    <p class="rodape__direitos">© 2026 G&amp;G Clínica de Estética. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Modal de perfil: cadastro e login -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-cadastro">
+      <button class="modal__fechar" id="fechar-modal" type="button" aria-label="Fechar">&times;</button>
+
+      <!-- Tela de cadastro -->
+      <div id="painel-cadastro">
+        <h2 id="titulo-cadastro">Criar conta</h2>
+        <form id="form-cadastro" class="form" novalidate>
+          <label>Nome completo
+            <input type="text" name="nome" required autocomplete="name">
+          </label>
+          <label>E-mail (Gmail)
+            <input type="email" name="email" required autocomplete="email" placeholder="seuemail@gmail.com">
+          </label>
+          <label>Data de nascimento
+            <input type="date" name="nascimento" required id="cadastro-nascimento">
+          </label>
+          <label>CPF
+            <input type="text" name="cpf" id="cadastro-cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+          </label>
+          <label>Gênero
+            <select name="genero" required>
+              <option value="">Selecione</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="outro">Outro</option>
+              <option value="nao-informar">Prefiro não informar</option>
+            </select>
+          </label>
+          <label>Senha
+            <input type="password" name="senha" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+          </label>
+          <p class="aviso" id="aviso-cadastro" role="alert"></p>
+          <button class="botao-form" type="submit">Criar conta</button>
+        </form>
+        <p class="alternar">Já tem conta? <button type="button" class="link-botao" data-ir="login">Entrar</button></p>
+      </div>
+
+      <!-- Tela de login -->
+      <div id="painel-login" hidden>
+        <h2>Entrar</h2>
+        <form id="form-login" class="form" novalidate>
+          <label>CPF
+            <input type="text" name="cpf" id="login-cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+          </label>
+          <label>Senha
+            <input type="password" name="senha" required autocomplete="current-password">
+          </label>
+          <p class="aviso" id="aviso-login" role="alert"></p>
+          <button class="botao-form" type="submit">Entrar</button>
+        </form>
+        <p class="alternar">Não tem conta? <button type="button" class="link-botao" data-ir="cadastro">Criar conta</button></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
