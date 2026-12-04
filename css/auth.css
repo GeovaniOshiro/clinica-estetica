@@ -193,6 +193,104 @@
   text-decoration: underline;
 }
 
+/* ===== Agendamento ===== */
+.modal__caixa--larga {
+  max-width: 520px;
+}
+
+.horarios {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.horarios legend {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--marrom-escuro);
+  margin-bottom: 8px;
+}
+
+.horarios__dica {
+  font-weight: 400;
+  color: var(--texto);
+  opacity: 0.7;
+}
+
+.horarios__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+}
+
+.horarios__vazio {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--texto);
+  opacity: 0.75;
+}
+
+.horario {
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  padding: 9px 0;
+  border: 1px solid var(--bege-suave);
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--marrom-escuro);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.horario:hover:not(:disabled) {
+  border-color: var(--dourado);
+}
+
+.horario--escolhido,
+.horario--escolhido:hover {
+  background: var(--marrom-principal);
+  border-color: var(--marrom-principal);
+  color: var(--branco);
+}
+
+.horario:disabled {
+  background: var(--bege-claro);
+  color: var(--bege-suave);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.meus-horarios {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bege-suave);
+}
+
+.meus-horarios h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.meus-horarios ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meus-horarios__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.meus-horarios__vazio {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
 /* Celular: modal ocupa mais espaço */
 @media (max-width: 720px) {
   .modal__caixa {

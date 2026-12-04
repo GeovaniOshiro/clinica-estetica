@@ -3,13 +3,14 @@ import re
 import secrets
 import sqlite3
 from datetime import date, timedelta
-from pathlib import Path
 
-from flask import Flask, g, jsonify, request, send_from_directory, session
+from flask import Flask, jsonify, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-BASE = Path(__file__).resolve().parent
-BANCO = BASE / "clinica.db"
+import admin
+import agenda
+from db import BASE, criar_tabelas, fechar_db, get_db
+
 ARQUIVO_CHAVE = BASE / ".secret_key"
 GENEROS = {"feminino", "masculino", "outro", "nao-informar"}
 
@@ -35,38 +36,9 @@ app.config.update(
 )
 
 
-# ===== Banco de dados =====
-def get_db():
-    """Abre uma conexão com o banco, uma vez por requisição."""
-    if "db" not in g:
-        g.db = sqlite3.connect(BANCO)
-        g.db.row_factory = sqlite3.Row
-    return g.db
-
-
-@app.teardown_appcontext
-def fechar_db(_):
-    db = g.pop("db", None)
-    if db is not None:
-        db.close()
-
-
-def criar_tabela():
-    with sqlite3.connect(BANCO) as con:
-        con.execute(
-            """
-            CREATE TABLE IF NOT EXISTS usuarios (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nome TEXT NOT NULL,
-                email TEXT NOT NULL,
-                nascimento TEXT NOT NULL,
-                cpf TEXT NOT NULL UNIQUE,
-                genero TEXT NOT NULL,
-                senha_hash TEXT NOT NULL,
-                criado_em TEXT DEFAULT CURRENT_TIMESTAMP
-            )
-            """
-        )
+app.teardown_appcontext(fechar_db)
+app.register_blueprint(agenda.bp)
+app.register_blueprint(admin.bp)
 
 
 # ===== Validações (sempre feitas no servidor, mesmo que o JS já tenha checado) =====
@@ -184,8 +156,7 @@ def login():
     if usuario is None or not check_password_hash(usuario["senha_hash"], senha):
         return jsonify(erro="CPF ou senha incorretos."), 401
 
-    # Começa uma sessão nova (evita reaproveitar um cookie antigo) e mantém por 7 dias
-    session.clear()
+    # Mantém o cliente conectado por 7 dias
     session.permanent = True
     session["usuario_id"] = usuario["id"]
 
@@ -204,7 +175,7 @@ def sessao():
     ).fetchone()
     if usuario is None:
         # A conta não existe mais: descarta a sessão
-        session.clear()
+        session.pop("usuario_id", None)
         return jsonify(logado=False), 200
 
     return jsonify(logado=True, nome=usuario["nome"]), 200
@@ -212,11 +183,11 @@ def sessao():
 
 @app.post("/api/logout")
 def logout():
-    session.clear()
+    session.pop("usuario_id", None)
     return jsonify(mensagem="Você saiu da sua conta."), 200
 
 
-criar_tabela()
+criar_tabelas()
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -174,7 +174,11 @@ formLogin.addEventListener('submit', async (e) => {
     avisoLogin.textContent = corpo.mensagem;
     mostrarConectado(corpo.nome);
     formLogin.reset();
-    setTimeout(fechar, 1200);
+    setTimeout(() => {
+      fechar();
+      // Avisa outras partes da página (ex.: agendamento pendente)
+      document.dispatchEvent(new CustomEvent('cliente-entrou'));
+    }, 1200);
   } catch (erro) {
     avisoLogin.textContent = 'Não foi possível conectar ao servidor.';
   } finally {
@@ -215,6 +219,7 @@ botaoSair.addEventListener('click', async () => {
   try {
     await fetch('/api/logout', { method: 'POST' });
     mostrarVisitante();
+    document.dispatchEvent(new CustomEvent('cliente-saiu'));
   } catch (erro) {
     alert('Não foi possível sair. Verifique a conexão e tente de novo.');
   } finally {
